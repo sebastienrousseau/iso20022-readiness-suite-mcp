@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `opentelemetry-api >= 1.45.2` (GHSA-mf5v-w3w3-f6cg) in `pyproject.toml`,
+  `requirements/lint.in` and `requirements/test.in`; the lock and the
+  hash-pinned trees now resolve 1.45.3.
+- The container image installs its runtime set from the new hash-pinned
+  `requirements/docker.txt` and the package from a local wheel with
+  `--no-deps`, so the build installs nothing unpinned. The CI lockfile job
+  installs Poetry from `requirements/build.txt`, and its actions and those
+  of `release-consistency.yml` are pinned by commit SHA (Scorecard
+  Pinned-Dependencies).
 - The release tooling (`requirements/build.txt`) floors `filelock >= 4.2.1`
   (GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92, GHSA-v4x8-3wr5-3wq8; it pinned
   4.0.10) and `certifi >= 2026.10.19` (PYSEC-2026-4320; it pinned

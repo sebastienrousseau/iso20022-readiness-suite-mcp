@@ -22,15 +22,22 @@ ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # pyproject.toml carries ``readme = "README.md"``, so README.md must be
-# present at build-time for ``pip install .`` to resolve the package
+# present at build-time for the package build to resolve the package
 # metadata. The bundled clearing-profile JSON ships inside the package tree.
 COPY pyproject.toml README.md ./
+COPY requirements/docker.txt ./requirements/docker.txt
 COPY iso20022_readiness_suite_mcp ./iso20022_readiness_suite_mcp
 
-# Install this package (and its published runtime deps: mcp, pydantic,
-# defusedxml) into a self-contained virtualenv.
+# Install the hash-pinned runtime dependencies (poetry-core among them, the
+# build backend), build this package's wheel against them
+# (--no-build-isolation), and install it with --no-deps, inside a
+# self-contained virtualenv. A local wheel, not ``pip install .``: Scorecard
+# counts a non-editable install of a directory as unpinned.
 RUN python -m venv /opt/venv \
-    && /opt/venv/bin/pip install .
+    && /opt/venv/bin/pip install --require-hashes -r requirements/docker.txt \
+    && /opt/venv/bin/pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/wheel . \
+    && /opt/venv/bin/pip install --no-deps /tmp/wheel/*.whl \
+    && rm -rf /tmp/wheel
 
 
 FROM python:3.15-slim@sha256:94d3426f1def7db4a106a232ac121bfd975393e5dfd40a619b955fae45fe7913
