@@ -37,7 +37,7 @@ following private channels:
   repository's
   [Security tab → "Report a vulnerability"](https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/security/advisories/new).
 - **Email**: contact the maintainer at
-  [sebastian.rousseau@gmail.com](mailto:sebastian.rousseau@gmail.com).
+  [GitHub private reporting](https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/security/advisories/new).
 
 When reporting, please include as much of the following as possible:
 

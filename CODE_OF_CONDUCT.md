@@ -63,7 +63,7 @@ appointed representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may be
 reported to the maintainers responsible for enforcement at
-[sebastian.rousseau@gmail.com](mailto:sebastian.rousseau@gmail.com).
+[GitHub private reporting](https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/security/advisories/new).
 
 All complaints will be reviewed and investigated promptly and fairly.
 
