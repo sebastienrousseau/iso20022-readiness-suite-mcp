@@ -9,7 +9,7 @@
 [![Quality][quality-badge]][quality-url]
 [![OpenSSF Scorecard][scorecard-badge]][scorecard-url]
 [![Documentation][docs-badge]][docs-url]
-[![Glama MCP server score][glama-badge]][glama-url]
+<a href="https://glama.ai/mcp/servers/sebastienrousseau/iso20022-readiness-suite-mcp"><img src="https://glama.ai/mcp/servers/sebastienrousseau/iso20022-readiness-suite-mcp/badges/score.svg" alt="Glama MCP server score" height="28" /></a>
 
 **A high-level orchestration [Model Context Protocol][mcp] server — the
 White-Label ISO 20022 Readiness & Testing Gateway.** It is an MCP *server* to
@@ -472,5 +472,3 @@ Built on the foundational servers of the ISO 20022 MCP Suite and the
 [scorecard-url]: https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/iso20022-readiness-suite-mcp
 [tests-badge]: https://img.shields.io/github/actions/workflow/status/sebastienrousseau/iso20022-readiness-suite-mcp/ci.yml?branch=main&label=Tests&style=for-the-badge
 [tests-url]: https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/actions/workflows/ci.yml
-[glama-badge]: https://glama.ai/mcp/servers/sebastienrousseau/iso20022-readiness-suite-mcp/badges/score.svg
-[glama-url]: https://glama.ai/mcp/servers/sebastienrousseau/iso20022-readiness-suite-mcp
