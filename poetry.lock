@@ -726,19 +726,19 @@ ssh = ["bcrypt (>=3.1.5)"]
 
 [[package]]
 name = "cyclonedx-bom"
-version = "7.6.0"
+version = "9.0.1"
 description = "CycloneDX Software Bill of Materials (SBOM) generator for Python projects and environments"
 optional = false
 python-versions = "<4,>=3.9"
 groups = ["main"]
 files = [
-    {file = "cyclonedx_bom-7.6.0-py3-none-any.whl", hash = "sha256:4db70eb524e859317c645bbe927347e18bdd3cfa31906b1e482b4b936f8c36ef"},
-    {file = "cyclonedx_bom-7.6.0.tar.gz", hash = "sha256:ab8a8c4cf0d8704f75029f75826993047783b8fd416e7dc3431af54c03e8adab"},
+    {file = "cyclonedx_bom-9.0.1-py3-none-any.whl", hash = "sha256:af0668d3a3e737fc06c5b37b674ca9ac74fd3453a09e62f379a9f0e1119ef86d"},
+    {file = "cyclonedx_bom-9.0.1.tar.gz", hash = "sha256:1647265d0d8471b561ed86d61eb8a99ae873b25736fbda754c5702daeac5ecb8"},
 ]
 
 [package.dependencies]
 chardet = ">=5.1,<6 || ==7.*"
-cyclonedx-python-lib = {version = ">=8,<12", extras = ["validation"]}
+cyclonedx-python-lib = {version = ">=11.12,<12", extras = ["validation"]}
 packageurl-python = ">=0.11,<2"
 packaging = ">=22,<27"
 pip-requirements-parser = ">=32,<33"
