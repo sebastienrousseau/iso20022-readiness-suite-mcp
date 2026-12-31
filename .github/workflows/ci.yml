@@ -75,6 +75,20 @@ jobs:
       - name: Run the benchmark
         run: python benches/bench_simulate_response.py --quick
 
+      # The page is built from the argument parser. Installing into an empty
+      # folder proves that a person gets it, and uninstalling that it goes.
+      - name: Manual page
+        if: matrix.python-version == '3.12'
+        env:
+          MAN_PYTHON: python
+          STAGE: ${{ runner.temp }}/stage
+        run: |
+          make man-check
+          make install-man DESTDIR="$STAGE"
+          test -s "$STAGE/usr/local/share/man/man1/iso20022-readiness-suite-mcp.1"
+          make uninstall-man DESTDIR="$STAGE"
+          test ! -e "$STAGE/usr/local/share/man/man1/iso20022-readiness-suite-mcp.1"
+
       - name: Enforce 100% docstring coverage
         run: interrogate -c pyproject.toml iso20022_readiness_suite_mcp
 

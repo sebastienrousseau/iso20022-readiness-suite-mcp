@@ -1,0 +1,98 @@
+[>DESCRIPTION]
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\" What the argument parser cannot say. "make man" joins the two.
+iso20022\-readiness\-suite\-mcp tells AI agents how ready a payment message is
+for the ISO 20022 rules of a clearing system.
+Its tools list the clearing profiles, check and score a payload, repair one,
+and simulate the answer of a bank.
+.PP
+Normally an MCP client starts the program and talks to it through standard
+input and output.
+Started by hand without options, it waits for such a client; Ctrl+D ends it.
+With \fB\-\-transport\fR it listens on a network address instead.
+Of the three network transports only \fBhttp\fR asks who is calling, and it
+does not start without a token or an OAuth configuration (see ENVIRONMENT).
+\fBstreamable\-http\fR and \fBsse\fR ask nobody: keep them on the local
+computer, or put them behind a gateway that you trust.
+.PP
+
+/^\.SH OPTIONS$/
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+show this help message and exit
+
+[=EXIT STATUS]
+.TP
+.B 0
+The client closed the connection, or \fB\-\-help\fR or \fB\-\-version\fR was
+asked for.
+.TP
+.B 1
+The server could not start with these settings, for example with
+\fB\-\-transport=http\fR and no token, or with a port outside 1 to 65535.
+.TP
+.B 2
+The command line has an unknown option or value.
+.TP
+.B 3
+The server could not listen, for example because the port is in use.
+
+[=ENVIRONMENT]
+.TP
+.B ISO20022_READINESS_TOKEN
+The secret that every caller of \fB\-\-transport=http\fR has to send as a
+bearer token.
+Meant for trying things out; OAuth goes before it.
+.TP
+.B ISO20022_READINESS_OAUTH_ISSUER
+The authorisation server whose tokens are accepted.
+Needs the next variable too.
+.TP
+.B ISO20022_READINESS_OAUTH_AUDIENCE
+The address of this server as it has to stand in a token.
+.TP
+.B ISO20022_READINESS_OAUTH_JWKS_URL
+Where the keys of the authorisation server are.
+Without it: the issuer, followed by /.well\-known/jwks.json.
+.TP
+.B ISO20022_READINESS_OAUTH_SCOPES
+Scopes that every token must have, with spaces between them.
+.TP
+.B OTEL_EXPORTER_OTLP_ENDPOINT
+Where to send traces when \fB\-\-otel\-endpoint\fR is not given.
+Needs the otel extra of the Python package.
+
+[=EXAMPLES]
+Serve one client over standard input and output, as an MCP client does:
+.PP
+.RS 4
+.EX
+iso20022\-readiness\-suite\-mcp
+.EE
+.RE
+.PP
+Listen on this computer, at http://127.0.0.1:8080/mcp:
+.PP
+.RS 4
+.EX
+iso20022\-readiness\-suite\-mcp \-\-transport streamable\-http \-\-port 8080
+.EE
+.RE
+.PP
+The same address, for callers that know the secret:
+.PP
+.RS 4
+.EX
+ISO20022_READINESS_TOKEN=change\-me iso20022\-readiness\-suite\-mcp \-\-transport=http
+.EE
+.RE
+
+[=REPORTING BUGS]
+.UR https://github.com/sebastienrousseau/iso20022\-readiness\-suite\-mcp/issues
+.UE
+
+[=SEE ALSO]
+.BR iso20022\-bank\-profile\-mcp (1),
+.BR iso20022\-evidence\-pack\-mcp (1),
+.BR structured\-address\-fix\-mcp (1)
